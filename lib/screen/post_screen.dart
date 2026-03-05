@@ -11,8 +11,11 @@ class PostScreen extends ConsumerWidget {
     final posts = ref.watch(postProvider);
 
     return Scaffold(
+      backgroundColor: Colors.white,
       appBar: AppBar(
-        title: const Text('Posts'),
+        backgroundColor: Colors.white,
+        surfaceTintColor: Colors.white,
+        title: const Text('Posts Data',),
       ),
       body: posts.when(
         data: (data) {
@@ -22,8 +25,18 @@ class PostScreen extends ConsumerWidget {
               final post = data[index];
 
               return ListTile(
-                title: Text(post.title),
-                subtitle: Text(post.body),
+                title: Text(post.title,
+                style: TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w600
+                ),
+                ),
+                subtitle: Text(post.body,
+                  style: TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w500
+                  ),
+                ),
               );
             },
           );
